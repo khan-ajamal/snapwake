@@ -2,12 +2,17 @@
 // ScrollView with snap-to-item; the selected row is larger and uses the text
 // colour, neighbours dim. Edges fade into the card surface. No reanimated.
 
-import { useEffect, useRef } from 'react';
-import { ScrollView, Text, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useUnistyles } from 'react-native-unistyles';
-import { WHEEL_ITEM, wheelIndex } from '@/lib/set-alarm';
-import { fontFamily } from '@/theme/typography';
+import { WHEEL_ITEM, wheelIndex } from "@/lib/set-alarm";
+import { fontFamily } from "@/theme/typography";
+import { useEffect, useRef } from "react";
+import {
+  ScrollView,
+  Text,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from "react-native";
+import { useUnistyles } from "react-native-unistyles";
 
 export interface WheelProps<T extends string | number> {
   items: T[];
@@ -35,7 +40,11 @@ export function Wheel<T extends string | number>({
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- initial position only
 
   const settle = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const i = wheelIndex(e.nativeEvent.contentOffset.y, WHEEL_ITEM, items.length);
+    const i = wheelIndex(
+      e.nativeEvent.contentOffset.y,
+      WHEEL_ITEM,
+      items.length,
+    );
     const next = items[i];
     if (next !== value) onChange(next);
   };
@@ -55,14 +64,21 @@ export function Wheel<T extends string | number>({
         {items.map((it) => {
           const active = it === value;
           return (
-            <View key={String(it)} style={{ height: WHEEL_ITEM, alignItems: 'center', justifyContent: 'center' }}>
+            <View
+              key={String(it)}
+              style={{
+                height: WHEEL_ITEM,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
               <Text
                 style={{
                   fontFamily: fontFamily.displayClock,
                   fontSize: active ? 34 : 26,
-                  fontVariant: ['tabular-nums'],
+                  fontVariant: ["tabular-nums"],
                   color: active ? theme.text : theme.dim,
-                  opacity: active ? 1 : 0.52,
+                  opacity: active ? 1 : 0.4,
                 }}
               >
                 {fmt(it)}
@@ -75,7 +91,7 @@ export function Wheel<T extends string | number>({
       <View
         pointerEvents="none"
         style={{
-          position: 'absolute',
+          position: "absolute",
           top: WHEEL_ITEM,
           left: 0,
           right: 0,
@@ -84,16 +100,6 @@ export function Wheel<T extends string | number>({
           borderBottomWidth: 1,
           borderColor: theme.hairline,
         }}
-      />
-      <LinearGradient
-        pointerEvents="none"
-        colors={[theme.surface, 'transparent']}
-        style={{ position: 'absolute', top: 0, left: 0, right: 0, height: WHEEL_ITEM }}
-      />
-      <LinearGradient
-        pointerEvents="none"
-        colors={['transparent', theme.surface]}
-        style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: WHEEL_ITEM }}
       />
     </View>
   );
