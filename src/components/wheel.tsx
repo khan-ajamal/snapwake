@@ -2,8 +2,6 @@
 // ScrollView with snap-to-item; the selected row is larger and uses the text
 // colour, neighbours dim. Edges fade into the card surface. No reanimated.
 
-import { WHEEL_ITEM, wheelIndex } from "@/lib/set-alarm";
-import { fontFamily } from "@/theme/typography";
 import { useEffect, useRef } from "react";
 import {
   ScrollView,
@@ -11,8 +9,40 @@ import {
   View,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  type TextStyle,
 } from "react-native";
-import { useUnistyles } from "react-native-unistyles";
+import { LinearGradient } from "expo-linear-gradient";
+import { StyleSheet, withUnistyles } from "react-native-unistyles";
+import { WHEEL_ITEM, wheelIndex } from "@/lib/set-alarm";
+import { fontFamily } from "@/theme/typography";
+
+// Edge fade: the top/bottom rows dissolve into the card surface.
+const FadeTop = withUnistyles(LinearGradient, (theme) => ({
+  colors: [theme.surface, "transparent"] as [string, string],
+}));
+const FadeBottom = withUnistyles(LinearGradient, (theme) => ({
+  colors: ["transparent", theme.surface] as [string, string],
+}));
+
+const styles = StyleSheet.create((theme) => ({
+  digit: (active: boolean) => ({
+    fontFamily: fontFamily.displayClock,
+    fontSize: active ? 34 : 26,
+    fontVariant: ["tabular-nums"] as TextStyle["fontVariant"],
+    color: active ? theme.text : theme.dim,
+    opacity: active ? 1 : 0.4,
+  }),
+  band: {
+    position: "absolute" as const,
+    top: WHEEL_ITEM,
+    left: 0,
+    right: 0,
+    height: WHEEL_ITEM,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: theme.hairline,
+  },
+}));
 
 export interface WheelProps<T extends string | number> {
   items: T[];
@@ -31,7 +61,6 @@ export function Wheel<T extends string | number>({
   fmt = (v) => String(v),
   testID,
 }: WheelProps<T>) {
-  const { theme } = useUnistyles();
   const ref = useRef<ScrollView>(null);
 
   useEffect(() => {
@@ -72,35 +101,15 @@ export function Wheel<T extends string | number>({
                 justifyContent: "center",
               }}
             >
-              <Text
-                style={{
-                  fontFamily: fontFamily.displayClock,
-                  fontSize: active ? 34 : 26,
-                  fontVariant: ["tabular-nums"],
-                  color: active ? theme.text : theme.dim,
-                  opacity: active ? 1 : 0.4,
-                }}
-              >
-                {fmt(it)}
-              </Text>
+              <Text style={styles.digit(active)}>{fmt(it)}</Text>
             </View>
           );
         })}
       </ScrollView>
 
-      <View
-        pointerEvents="none"
-        style={{
-          position: "absolute",
-          top: WHEEL_ITEM,
-          left: 0,
-          right: 0,
-          height: WHEEL_ITEM,
-          borderTopWidth: 1,
-          borderBottomWidth: 1,
-          borderColor: theme.hairline,
-        }}
-      />
+      <View pointerEvents="none" style={styles.band} />
+      <FadeTop pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: WHEEL_ITEM }} />
+      <FadeBottom pointerEvents="none" style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: WHEEL_ITEM }} />
     </View>
   );
 }

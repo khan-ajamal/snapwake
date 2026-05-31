@@ -1,13 +1,31 @@
 // button.tsx — the prototype's .btn (coral gradient + glass variants).
-// Coral: a 170deg accent gradient with a glow shadow. Glass: themed surface.
+// Coral: a ~170deg accent gradient with a glow shadow. Glass: themed surface.
+// The gradient colours come through withUnistyles (theme → props) and the
+// shadow/surface through StyleSheet.create — no useUnistyles.
 
 import type { ReactNode } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useUnistyles } from 'react-native-unistyles';
-import { colors } from '../theme/colors';
+import { StyleSheet, withUnistyles } from 'react-native-unistyles';
 import { Pressable } from './pressable';
 import { AppText } from './text';
+
+const UniGradient = withUnistyles(LinearGradient, (theme) => ({
+  colors: [theme.accentBright, theme.accentDeep] as [string, string],
+}));
+
+const styles = StyleSheet.create((theme) => ({
+  coral: {
+    borderRadius: 999,
+    boxShadow: `0 8px 26px -8px ${theme.glow}, inset 0 1px 0 rgba(255,255,255,0.3)`,
+  },
+  glass: {
+    borderRadius: 999,
+    backgroundColor: theme.surface,
+    borderWidth: 0.5,
+    borderColor: theme.hairline,
+  },
+}));
 
 export interface ButtonProps {
   label: string;
@@ -20,14 +38,12 @@ export interface ButtonProps {
 }
 
 export function Button({ label, onPress, variant = 'coral', icon, height = 56, disabled, style }: ButtonProps) {
-  const { theme } = useUnistyles();
   const isCoral = variant === 'coral';
-  const textColor = isCoral ? colors.brand.onAccent : theme.text;
 
   const inner = (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, height, paddingHorizontal: 20 }}>
       {icon}
-      <AppText weight="semibold" size={17} color={textColor}>
+      <AppText weight="semibold" size={17} tone={isCoral ? 'onAccent' : 'text'}>
         {label}
       </AppText>
     </View>
@@ -36,28 +52,11 @@ export function Button({ label, onPress, variant = 'coral', icon, height = 56, d
   return (
     <Pressable onPress={onPress} disabled={disabled} scale={0.955} style={style}>
       {isCoral ? (
-        <LinearGradient
-          colors={[theme.accentBright, theme.accentDeep]}
-          start={{ x: 0.4, y: 0 }}
-          end={{ x: 0.6, y: 1 }}
-          style={{
-            borderRadius: 999,
-            boxShadow: `0 8px 26px -8px ${theme.glow}, inset 0 1px 0 rgba(255,255,255,0.3)`,
-          }}
-        >
+        <UniGradient start={{ x: 0.4, y: 0 }} end={{ x: 0.6, y: 1 }} style={styles.coral}>
           {inner}
-        </LinearGradient>
+        </UniGradient>
       ) : (
-        <View
-          style={{
-            borderRadius: 999,
-            backgroundColor: theme.surface,
-            borderWidth: 0.5,
-            borderColor: theme.hairline,
-          }}
-        >
-          {inner}
-        </View>
+        <View style={styles.glass}>{inner}</View>
       )}
     </Pressable>
   );

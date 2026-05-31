@@ -4,6 +4,8 @@
 
 import type { StyleProp, ViewStyle } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import { StyleSheet } from 'react-native-unistyles';
+import { toneColor, type Tone } from '../theme/tones';
 
 export type IconName =
   // UI
@@ -64,23 +66,32 @@ export interface IconProps {
   size?: number;
   /** Stroke width (the prototype's `sw`). */
   sw?: number;
+  /** Semantic colour from the active theme (default `text`). */
+  tone?: Tone;
+  /** Raw colour override; wins over `tone`. */
   color?: string;
   style?: StyleProp<ViewStyle>;
 }
 
-export function Icon({ name, size = 24, sw = 1.8, color = '#000', style }: IconProps) {
+// The tint flows in through `style.color`, which react-native-svg resolves as
+// `currentColor` for the stroked/filled paths — so it restyles with the theme
+// natively, without useUnistyles re-rendering this component.
+const styles = StyleSheet.create((theme) => ({
+  tint: (tone: Tone, override: string | undefined) => ({ color: toneColor(theme, tone, override) }),
+}));
+
+export function Icon({ name, size = 24, sw = 1.8, tone = 'text', color, style }: IconProps) {
   return (
     <Svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      color={color}
       fill="none"
       stroke="currentColor"
       strokeWidth={sw}
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={style}
+      style={[styles.tint(tone, color) as unknown as ViewStyle, style]}
     >
       {PATHS[name]}
     </Svg>

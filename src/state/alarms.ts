@@ -3,6 +3,7 @@
 
 import { useSyncExternalStore } from 'react';
 import type { Alarm } from '@/lib/alarm';
+import { createStore } from './create-store';
 
 export const SEED_ALARMS: Alarm[] = [
   { id: 1, h: 6, m: 40, meridiem: 'AM', label: 'Wake up', days: [1, 2, 3, 4, 5], on: true, difficulty: 'easy' },
@@ -58,31 +59,15 @@ export function removeAlarm(alarms: Alarm[], id: number): Alarm[] {
   return alarms.filter((a) => a.id !== id);
 }
 
-let state: Alarm[] = SEED_ALARMS;
-const listeners = new Set<() => void>();
-const emit = () => listeners.forEach((l) => l());
-
-function getAlarms(): Alarm[] {
-  return state;
-}
-
-function setAlarms(next: Alarm[]) {
-  state = next;
-  emit();
-}
+const store = createStore<Alarm[]>(SEED_ALARMS);
 
 export const actions = {
-  toggle: (id: number) => setAlarms(toggleAlarm(state, id)),
-  upsert: (alarm: Alarm) => setAlarms(upsertAlarm(state, alarm)),
-  remove: (id: number) => setAlarms(removeAlarm(state, id)),
+  toggle: (id: number) => store.set(toggleAlarm(store.get(), id)),
+  upsert: (alarm: Alarm) => store.set(upsertAlarm(store.get(), alarm)),
+  remove: (id: number) => store.set(removeAlarm(store.get(), id)),
 };
-
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
 
 /** React hook: subscribe to the alarm list. */
 export function useAlarms(): Alarm[] {
-  return useSyncExternalStore(subscribe, getAlarms, getAlarms);
+  return useSyncExternalStore(store.subscribe, store.get, store.get);
 }

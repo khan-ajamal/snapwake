@@ -1,11 +1,16 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
-import { useUnistyles } from 'react-native-unistyles';
+import { withUnistyles } from 'react-native-unistyles';
+
+// Tab tint follows the active accent via withUnistyles (theme → props), so the
+// layout doesn't subscribe to the theme with useUnistyles.
+const UniNativeTabs = withUnistyles(NativeTabs, (theme) => ({
+  tintColor: theme.accent,
+  iconColor: { default: theme.faint, selected: theme.accent },
+}));
 
 export default function TabsLayout() {
-  const { theme } = useUnistyles();
-
   return (
-    <NativeTabs tintColor={theme.accent} iconColor={{ default: theme.faint, selected: theme.accent }}>
+    <UniNativeTabs>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Icon sf={{ default: 'bell', selected: 'bell.fill' }} />
         <NativeTabs.Trigger.Label>Alarms</NativeTabs.Trigger.Label>
@@ -18,6 +23,6 @@ export default function TabsLayout() {
         <NativeTabs.Trigger.Icon sf={{ default: 'gearshape', selected: 'gearshape.fill' }} />
         <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
-    </NativeTabs>
+    </UniNativeTabs>
   );
 }
