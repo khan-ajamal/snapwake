@@ -61,7 +61,8 @@ export function Wheel<T extends string | number>({
                   fontFamily: fontFamily.displayClock,
                   fontSize: active ? 34 : 26,
                   fontVariant: ['tabular-nums'],
-                  color: active ? theme.text : theme.faint,
+                  color: active ? theme.text : theme.dim,
+                  opacity: active ? 1 : 0.52,
                 }}
               >
                 {fmt(it)}
