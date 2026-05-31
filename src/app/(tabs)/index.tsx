@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useUnistyles } from 'react-native-unistyles';
 import { Card } from '@/components/card';
 import { DayDots } from '@/components/day-dots';
@@ -18,6 +19,7 @@ import { colors } from '@/theme/colors';
 export default function AlarmsScreen() {
   const router = useRouter();
   const { theme } = useUnistyles();
+  const insets = useSafeAreaInsets();
   const alarms = useAlarms();
 
   // Recompute the countdown every second from a `now` state to keep render pure.
@@ -33,8 +35,8 @@ export default function AlarmsScreen() {
   return (
     <SkyBackground>
       <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ paddingTop: 70, paddingHorizontal: 18, paddingBottom: 150 }}
+        contentInsetAdjustmentBehavior="never"
+        contentContainerStyle={{ paddingTop: Math.max(insets.top + 22, 48), paddingHorizontal: 18, paddingBottom: 150 }}
       >
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 18 }}>
           <View>

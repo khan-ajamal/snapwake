@@ -1,5 +1,22 @@
-import { Stack } from "expo-router";
+import { useEffect } from 'react';
+import { Stack } from 'expo-router';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { setThemeState } from '@/theme/theme-store';
 
 export default function RootLayout() {
-  return <Stack />;
+  // Push the ambient (clock-resolved) theme into Unistyles on launch.
+  useEffect(() => {
+    setThemeState({});
+  }, []);
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="wake" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
+        <Stack.Screen name="set-alarm" options={{ presentation: 'formSheet', sheetGrabberVisible: true }} />
+        <Stack.Screen name="onboarding" options={{ presentation: 'fullScreenModal' }} />
+      </Stack>
+    </GestureHandlerRootView>
+  );
 }
