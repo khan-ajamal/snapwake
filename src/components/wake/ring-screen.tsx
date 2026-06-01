@@ -1,0 +1,187 @@
+// ring-screen.tsx - the alarm RINGING view (wake-up loop, stage 1).
+// Dawn sky, giant clock, pulsing rings, shaking bell, rotating roast, and a
+// static snooze button that only roasts you.
+
+import { useEffect, useState } from 'react';
+import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Animated, {
+  FadeIn,
+  FadeInDown,
+  interpolate,
+  useAnimatedStyle,
+  useDerivedValue,
+  withDelay,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
+import { StyleSheet, withUnistyles } from 'react-native-unistyles';
+import { Button } from '@/components/button';
+import { Pressable } from '@/components/pressable';
+import { RadialGlow } from '@/components/radial-glow';
+import { SymbolIcon } from '@/components/symbol';
+import { AppText, ClockNum, Display, Eyebrow, Mono } from '@/components/text';
+import { SW_COPY, pick, type RoastLevel } from '@/copy/roasts';
+import type { Alarm } from '@/lib/alarm';
+import { formatRingDate, ringClock, snoozeLabel } from '@/lib/ring';
+import { colors } from '@/theme/colors';
+import { EASE } from '@/theme/motion';
+
+const HorizonGlow = withUnistyles(RadialGlow, (theme) => ({
+  stops: [{ offset: 0, color: colors.accents[theme.accentName].sunrise.horizonGlow }],
+}));
+
+function PulseRing({ delay }: { delay: number }) {
+  const p = useDerivedValue(
+    () => withDelay(delay, withRepeat(withTiming(1, { duration: 2600, easing: EASE.out }), -1, false)),
+    [delay],
+  );
+  const style = useAnimatedStyle(() => ({
+    transform: [{ scale: interpolate(p.value, [0, 1], [0.7, 2.4]) }],
+    opacity: interpolate(p.value, [0, 0.8, 1], [0.7, 0, 0]),
+  }));
+
+  return <Animated.View pointerEvents="none" style={[styles.ring, style]} />;
+}
+
+export interface RingScreenProps {
+  alarm: Alarm;
+  roast: RoastLevel;
+  onSnap: () => void;
+}
+
+export function RingScreen({ alarm, roast, onSnap }: RingScreenProps) {
+  const insets = useSafeAreaInsets();
+  const [now] = useState(() => new Date());
+  const [roastIdx, setRoastIdx] = useState(0);
+  const [taps, setTaps] = useState(0);
+  const [snoozeMsg, setSnoozeMsg] = useState('');
+
+  useEffect(() => {
+    const id = setInterval(() => setRoastIdx((i) => i + 1), 3200);
+    return () => clearInterval(id);
+  }, []);
+
+  const roastLine = pick(SW_COPY.ring[roast], roastIdx);
+
+  const tapSnooze = () => {
+    const n = taps + 1;
+    setTaps(n);
+    setSnoozeMsg(pick(SW_COPY.snooze[roast], n - 1));
+  };
+
+  const bell = useDerivedValue(() =>
+    withRepeat(
+      withSequence(
+        withTiming(13, { duration: 225, easing: EASE.inOut }),
+        withTiming(-13, { duration: 450, easing: EASE.inOut }),
+        withTiming(0, { duration: 225, easing: EASE.inOut }),
+      ),
+      -1,
+    ),
+  );
+  const bellStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${bell.value}deg` }] }));
+
+  const drift = useDerivedValue(() => withRepeat(withTiming(1, { duration: 5000, easing: EASE.inOut }), -1, true));
+  const driftStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: interpolate(drift.value, [0, 1], [0, -6]) }],
+  }));
+
+  return (
+    <View
+      style={{
+        flex: 1,
+        alignItems: 'center',
+        paddingTop: insets.top + 24,
+        paddingHorizontal: 26,
+        paddingBottom: insets.bottom + 24,
+      }}
+    >
+      <Animated.View pointerEvents="none" style={[styles.horizon, driftStyle]}>
+        <HorizonGlow size={460} />
+      </Animated.View>
+
+      <Animated.View entering={FadeIn.duration(600)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <Eyebrow tone="faint">ALARM</Eyebrow>
+        <View style={styles.dot} />
+        <Eyebrow tone="accentBright">{alarm.label}</Eyebrow>
+      </Animated.View>
+
+      <View style={{ flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}>
+        <PulseRing delay={0} />
+        <PulseRing delay={600} />
+        <PulseRing delay={1200} />
+
+        <Animated.View style={[{ marginBottom: 10 }, bellStyle]}>
+          <SymbolIcon name="bell.fill" size={40} tone="accentBright" />
+        </Animated.View>
+
+        <ClockNum size={132} style={{ lineHeight: 120 }}>
+          {ringClock(alarm)}
+        </ClockNum>
+        <Mono size={15} tone="dim" style={{ letterSpacing: 4.5, marginTop: 8, textTransform: 'uppercase' }}>
+          {alarm.meridiem} - {formatRingDate(now)}
+        </Mono>
+
+        <Animated.View key={roastIdx} entering={FadeInDown.duration(600)} style={{ marginTop: 26 }}>
+          <Display size={25} style={{ textAlign: 'center', maxWidth: 300, lineHeight: 29 }}>
+            {roastLine}
+          </Display>
+        </Animated.View>
+      </View>
+
+      <View style={{ alignSelf: 'stretch', alignItems: 'center', gap: 6 }}>
+        {snoozeMsg ? (
+          <Animated.View key={snoozeMsg} entering={FadeIn.duration(400)}>
+            <Mono size={12.5} tone="accentBright" style={{ marginBottom: 6, textAlign: 'center' }}>
+              "{snoozeMsg}"
+            </Mono>
+          </Animated.View>
+        ) : null}
+
+        <Button
+          label="Snap to dismiss"
+          variant="coral"
+          height={64}
+          onPress={onSnap}
+          icon={<SymbolIcon name="camera.fill" size={22} tone="onAccent" />}
+          style={{ alignSelf: 'stretch' }}
+        />
+
+        <Pressable onPress={tapSnooze} scale={0.94} style={{ marginTop: 4 }}>
+          <View style={styles.snooze}>
+            <AppText size={15} weight="semibold" tone="faint">
+              {snoozeLabel(taps)}
+            </AppText>
+          </View>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create((theme) => ({
+  horizon: { position: 'absolute', bottom: -160, alignSelf: 'center' },
+  dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: theme.faint },
+  ring: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    width: 280,
+    height: 280,
+    marginTop: -140,
+    marginLeft: -140,
+    borderRadius: 140,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.16)',
+  },
+  snooze: {
+    paddingVertical: 11,
+    paddingHorizontal: 22,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: 'rgba(255,255,255,0.2)',
+  },
+}));
