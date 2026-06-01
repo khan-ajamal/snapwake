@@ -10,7 +10,7 @@ import Animated, {
   FadeInDown,
   interpolate,
   useAnimatedStyle,
-  useDerivedValue,
+  useSharedValue,
   withDelay,
   withRepeat,
   withTiming,
@@ -27,15 +27,22 @@ import { formatRingDate, ringClock, snoozeLabel } from '@/lib/ring';
 import { colors } from '@/theme/colors';
 import { EASE } from '@/theme/motion';
 
-const HorizonGlow = withUnistyles(RadialGlow, (theme) => ({
-  stops: [{ offset: 0, color: colors.accents[theme.accentName].sunrise.horizonGlow }],
-}));
+// Soft sunrise bloom: a gentle sun-mid core fading through the muted horizon glow.
+const HorizonGlow = withUnistyles(RadialGlow, (theme) => {
+  const s = colors.accents[theme.accentName].sunrise;
+  return {
+    stops: [
+      { offset: 0, color: s.sunMid, opacity: 0.22 },
+      { offset: 0.5, color: s.horizonGlow, opacity: 0.32 },
+    ],
+  };
+});
 
 function PulseRing({ delay }: { delay: number }) {
-  const p = useDerivedValue(
-    () => withDelay(delay, withRepeat(withTiming(1, { duration: 2600, easing: EASE.out }), -1, false)),
-    [delay],
-  );
+  const p = useSharedValue(0);
+  useEffect(() => {
+    p.value = withDelay(delay, withRepeat(withTiming(1, { duration: 2600, easing: EASE.out }), -1, false));
+  }, [delay, p]);
   const style = useAnimatedStyle(() => ({
     transform: [{ scale: interpolate(p.value, [0, 1], [0.7, 2.4]) }],
     opacity: interpolate(p.value, [0, 0.8, 1], [0.7, 0, 0]),
@@ -70,12 +77,17 @@ export function RingScreen({ alarm, roast, onSnap }: RingScreenProps) {
     setSnoozeMsg(pick(SW_COPY.snooze[roast], n - 1));
   };
 
-  const bell = useDerivedValue(() => withRepeat(withTiming(1, { duration: 720, easing: EASE.inOut }), -1, true));
+  // Self-running loops: start them in an effect (useDerivedValue doesn't reliably
+  // kick off a withRepeat in reanimated 4).
+  const bell = useSharedValue(0);
+  const drift = useSharedValue(0);
+  useEffect(() => {
+    bell.value = withRepeat(withTiming(1, { duration: 860, easing: EASE.inOut }), -1, true);
+    drift.value = withRepeat(withTiming(1, { duration: 5000, easing: EASE.inOut }), -1, true);
+  }, [bell, drift]);
   const bellStyle = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${interpolate(bell.value, [0, 1], [-10, 10])}deg` }],
+    transform: [{ rotate: `${interpolate(bell.value, [0, 1], [-13, 13])}deg` }],
   }));
-
-  const drift = useDerivedValue(() => withRepeat(withTiming(1, { duration: 5000, easing: EASE.inOut }), -1, true));
   const driftStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: interpolate(drift.value, [0, 1], [0, -6]) }],
   }));
@@ -91,7 +103,7 @@ export function RingScreen({ alarm, roast, onSnap }: RingScreenProps) {
       }}
     >
       <Animated.View pointerEvents="none" style={[styles.horizon, driftStyle]}>
-        <HorizonGlow size={460} />
+        <HorizonGlow size={560} />
       </Animated.View>
 
       <Animated.View entering={FadeIn.duration(600)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -105,7 +117,7 @@ export function RingScreen({ alarm, roast, onSnap }: RingScreenProps) {
         <PulseRing delay={600} />
         <PulseRing delay={1200} />
 
-        <Animated.View style={[{ marginBottom: 18 }, bellStyle]}>
+        <Animated.View style={[styles.bellAnchor, bellStyle]}>
           <SymbolIcon name="bell.fill" size={40} tone="accentBright" />
         </Animated.View>
 
@@ -156,7 +168,7 @@ export function RingScreen({ alarm, roast, onSnap }: RingScreenProps) {
 }
 
 const styles = StyleSheet.create((theme) => ({
-  horizon: { position: 'absolute', bottom: -160, alignSelf: 'center' },
+  horizon: { position: 'absolute', bottom: -300, alignSelf: 'center' },
   dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: theme.faint },
   ring: {
     position: 'absolute',
@@ -169,6 +181,14 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: 140,
     borderWidth: 1.5,
     borderColor: 'rgba(255,255,255,0.16)',
+  },
+  bellAnchor: {
+    width: 56,
+    height: 58,
+    marginBottom: 18,
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    transformOrigin: '50% 4px',
   },
   roastSlot: {
     height: 66,
