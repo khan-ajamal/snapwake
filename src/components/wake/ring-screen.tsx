@@ -135,7 +135,7 @@ export function RingScreen({ alarm, roast, onSnap }: RingScreenProps) {
         {snoozeMsg ? (
           <Animated.View key={snoozeMsg} entering={FadeIn.duration(400)}>
             <Mono size={12.5} tone="accentBright" style={{ marginBottom: 6, textAlign: 'center' }}>
-              "{snoozeMsg}"
+              {`"${snoozeMsg}"`}
             </Mono>
           </Animated.View>
         ) : null}
