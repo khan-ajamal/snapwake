@@ -5,10 +5,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StyleSheet, withUnistyles } from 'react-native-unistyles';
 import { Card } from '@/components/card';
 import { DayDots } from '@/components/day-dots';
-import { Icon } from '@/components/icon';
 import { Pressable } from '@/components/pressable';
 import { RadialGlow } from '@/components/radial-glow';
 import { SkyBackground } from '@/components/sky-background';
+import { SymbolIcon } from '@/components/symbol';
 import { Switch } from '@/components/switch';
 import { AppText, ClockNum, Display, Eyebrow, Mono } from '@/components/text';
 import { fmtCountdown, nextAlarm, timeToNext } from '@/lib/alarm';
@@ -73,7 +73,7 @@ export default function AlarmsScreen() {
           </View>
           <Pressable onPress={() => router.push('/set-alarm')} scale={0.88}>
             <View style={styles.addButton}>
-              <Icon name="plus" size={26} sw={2.2} tone="onAccent" />
+              <SymbolIcon name="plus" size={24} weight="bold" tone="onAccent" />
             </View>
           </Pressable>
         </View>
@@ -82,7 +82,7 @@ export default function AlarmsScreen() {
           <Card style={{ padding: 22, marginBottom: 22, overflow: 'hidden' }}>
             <HeroGlow size={160} style={{ position: 'absolute', top: -40, right: -30, opacity: 0.7 }} />
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Icon name="bell" size={16} sw={2} tone="accent" />
+              <SymbolIcon name="bell.fill" size={15} tone="accent" />
               <Eyebrow tone="accent">Next · {next.label}</Eyebrow>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6, marginTop: 10 }}>
@@ -100,7 +100,7 @@ export default function AlarmsScreen() {
               </AppText>
               <Pressable onPress={() => router.push('/wake')} scale={0.92}>
                 <View style={styles.previewPill}>
-                  <Icon name="zap" size={16} sw={2} tone="onAccent" />
+                  <SymbolIcon name="bolt.fill" size={15} tone="onAccent" />
                   <AppText size={14.5} weight="semibold" tone="onAccent">
                     Preview
                   </AppText>

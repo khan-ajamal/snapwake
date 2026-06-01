@@ -3,10 +3,10 @@ import { ScrollView, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, withUnistyles } from 'react-native-unistyles';
 import { Card } from '@/components/card';
-import { Icon } from '@/components/icon';
 import { Pressable } from '@/components/pressable';
 import { Segmented } from '@/components/segmented';
 import { SkyBackground } from '@/components/sky-background';
+import { SymbolIcon } from '@/components/symbol';
 import { AppText, Display, Mono } from '@/components/text';
 import { Wheel } from '@/components/wheel';
 import type { Alarm } from '@/lib/alarm';
@@ -86,13 +86,13 @@ export default function SetAlarmScreen() {
         </Card>
 
         <Card style={{ paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-          <Icon name="bell" size={18} tone="dim" />
+          <SymbolIcon name="bell.fill" size={18} tone="dim" />
           <UniInput value={a.label} onChangeText={(t) => set('label', t)} placeholder="Label" style={styles.input} />
         </Card>
 
         <Card style={{ padding: 16 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-            <Icon name="repeat" size={18} tone="dim" />
+            <SymbolIcon name="repeat" size={18} tone="dim" />
             <AppText size={15.5} weight="semibold">
               Repeat
             </AppText>
@@ -115,7 +115,7 @@ export default function SetAlarmScreen() {
 
         <Card style={{ padding: 16 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-            <Icon name="target" size={18} tone="dim" />
+            <SymbolIcon name="target" size={18} tone="dim" />
             <AppText size={15.5} weight="semibold">
               Proof of wake
             </AppText>
@@ -128,7 +128,7 @@ export default function SetAlarmScreen() {
 
         <Card style={{ padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <Icon name="moon" size={18} tone="dim" />
+            <SymbolIcon name="moon.fill" size={18} tone="dim" />
             <AppText size={15.5} weight="semibold">
               Snooze
             </AppText>
@@ -141,7 +141,7 @@ export default function SetAlarmScreen() {
         {!a.isNew && (
           <Pressable onPress={remove}>
             <Card style={{ padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-              <Icon name="trash" size={18} tone="accent" />
+              <SymbolIcon name="trash" size={18} tone="accent" />
               <AppText size={16} weight="semibold" tone="accent">
                 Delete alarm
               </AppText>

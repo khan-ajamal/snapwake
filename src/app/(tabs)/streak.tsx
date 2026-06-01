@@ -7,6 +7,7 @@ import { Card } from '@/components/card';
 import { Icon } from '@/components/icon';
 import { RadialGlow } from '@/components/radial-glow';
 import { SkyBackground } from '@/components/sky-background';
+import { SymbolIcon } from '@/components/symbol';
 import { AppText, ClockNum, Display, Eyebrow, Mono } from '@/components/text';
 import { SW_ITEMS } from '@/data/items';
 import { buildProofCalendar, recentProofs, STAT_TILES, type ProofLevel } from '@/lib/stats';
@@ -62,7 +63,7 @@ export default function StreakScreen() {
         <Animated.View entering={FadeInDown.duration(700)}>
           <Card style={{ padding: 24, flexDirection: 'row', alignItems: 'center', gap: 18, overflow: 'hidden' }}>
             <StreakGlow size={260} style={{ position: 'absolute', top: -60, right: -40, opacity: 0.6 }} />
-            <Icon name="flame" size={62} sw={1.7} tone="accentBright" />
+            <SymbolIcon name="flame.fill" size={58} tone="accentBright" />
             <View>
               <ClockNum size={64} style={{ lineHeight: 60 }}>
                 {streak}
