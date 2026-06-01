@@ -6,7 +6,7 @@ import { Pressable } from '@/components/pressable';
 import { Segmented } from '@/components/segmented';
 import { SettingChip, SettingsGroup, SettingsRow } from '@/components/settings-row';
 import { SkyBackground } from '@/components/sky-background';
-import { SnapMark } from '@/components/snap-mark';
+import { SnapLogo } from '@/components/snap-logo';
 import { Switch } from '@/components/switch';
 import { AppText, Display, Eyebrow, Mono } from '@/components/text';
 import { DIFFICULTY_OPTIONS } from '@/lib/set-alarm';
@@ -59,7 +59,7 @@ export default function SettingsScreen() {
               boxShadow: '0 8px 22px -8px rgba(248,110,66,0.5)',
             }}
           >
-            <SnapMark size={40} color={colors.brand.coral} />
+            <SnapLogo size={46} />
           </View>
           <View>
             <View style={{ flexDirection: 'row' }}>
