@@ -9,6 +9,8 @@ export interface OnboardPanel {
   body: string;
 }
 
+export const ONBOARD_FINISH_ROUTE = '/set-alarm';
+
 export const ONBOARD_PANELS: OnboardPanel[] = [
   {
     art: 'brand',
