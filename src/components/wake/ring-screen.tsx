@@ -13,7 +13,6 @@ import Animated, {
   useDerivedValue,
   withDelay,
   withRepeat,
-  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 import { StyleSheet, withUnistyles } from 'react-native-unistyles';
@@ -71,17 +70,10 @@ export function RingScreen({ alarm, roast, onSnap }: RingScreenProps) {
     setSnoozeMsg(pick(SW_COPY.snooze[roast], n - 1));
   };
 
-  const bell = useDerivedValue(() =>
-    withRepeat(
-      withSequence(
-        withTiming(13, { duration: 225, easing: EASE.inOut }),
-        withTiming(-13, { duration: 450, easing: EASE.inOut }),
-        withTiming(0, { duration: 225, easing: EASE.inOut }),
-      ),
-      -1,
-    ),
-  );
-  const bellStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${bell.value}deg` }] }));
+  const bell = useDerivedValue(() => withRepeat(withTiming(1, { duration: 1200, easing: EASE.inOut }), -1, false));
+  const bellStyle = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${interpolate(bell.value, [0, 0.25, 0.75, 1], [0, 10, -10, 0])}deg` }],
+  }));
 
   const drift = useDerivedValue(() => withRepeat(withTiming(1, { duration: 5000, easing: EASE.inOut }), -1, true));
   const driftStyle = useAnimatedStyle(() => ({
@@ -113,11 +105,11 @@ export function RingScreen({ alarm, roast, onSnap }: RingScreenProps) {
         <PulseRing delay={600} />
         <PulseRing delay={1200} />
 
-        <Animated.View style={[{ marginBottom: 10 }, bellStyle]}>
+        <Animated.View style={[{ marginBottom: 18 }, bellStyle]}>
           <SymbolIcon name="bell.fill" size={40} tone="accentBright" />
         </Animated.View>
 
-        <ClockNum size={132} style={{ lineHeight: 120 }}>
+        <ClockNum size={132} style={{ lineHeight: 140 }}>
           {ringClock(alarm)}
         </ClockNum>
         <Mono size={15} tone="dim" style={{ letterSpacing: 4.5, marginTop: 8, textTransform: 'uppercase' }}>
