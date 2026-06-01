@@ -5,17 +5,17 @@
 
 export const fontFamily = {
   // Bricolage Grotesque — display / clock
-  display: 'BricolageGrotesque-Bold', // 700, headlines
-  displayClock: 'BricolageGrotesque-SemiBold', // 600, the big clock
-  displayHeavy: 'BricolageGrotesque-ExtraBold', // 800, the AWAKE stamp
+  display: "BricolageGrotesque-Bold", // 700, headlines
+  displayClock: "BricolageGrotesque-SemiBold", // 600, the big clock
+  displayHeavy: "BricolageGrotesque-ExtraBold", // 800, the AWAKE stamp
   // Hanken Grotesk — UI
-  ui: 'HankenGrotesk-Regular', // 400
-  uiMedium: 'HankenGrotesk-Medium', // 500
-  uiSemibold: 'HankenGrotesk-SemiBold', // 600
-  uiBold: 'HankenGrotesk-Bold', // 700
+  ui: "HankenGrotesk-Regular", // 400
+  uiMedium: "HankenGrotesk-Medium", // 500
+  uiSemibold: "HankenGrotesk-SemiBold", // 600
+  uiBold: "HankenGrotesk-Bold", // 700
   // Space Mono — forensic readouts
-  mono: 'SpaceMono-Regular', // 400
-  monoBold: 'SpaceMono-Bold', // 700
+  mono: "SpaceMono-Regular", // 400
+  monoBold: "SpaceMono-Bold", // 700
 } as const;
 
 /**

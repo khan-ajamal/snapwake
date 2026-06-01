@@ -1,10 +1,10 @@
 // card.tsx — the surface card from the prototype's `.card` (surface bg,
 // hairline border, 28px continuous-radius corners). Themed via Unistyles.
 
-import type { PropsWithChildren } from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
-import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles';
+import type { PropsWithChildren } from "react";
+import type { StyleProp, ViewStyle } from "react-native";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 export interface CardProps extends PropsWithChildren {
   style?: StyleProp<ViewStyle>;
@@ -20,6 +20,6 @@ const styles = StyleSheet.create((theme) => ({
     borderWidth: 0.5,
     borderColor: theme.hairline,
     borderRadius: 28,
-    borderCurve: 'continuous',
+    borderCurve: "continuous",
   },
 }));

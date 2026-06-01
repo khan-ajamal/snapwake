@@ -2,7 +2,7 @@
 // The prototype used Math.random; we use a seeded PRNG so the render is pure
 // (React Compiler) and the output is stable/testable.
 
-import type { ChallengeItem } from '@/data/items';
+import type { ChallengeItem } from "@/data/items";
 
 /** Tiny deterministic PRNG (mulberry32). */
 function mulberry32(seed: number): () => number {
@@ -23,7 +23,12 @@ export interface ProofCell {
 }
 
 /** A 5-week (default 35-day) calendar: recent `streak` days nailed, the rest mixed. */
-export function buildProofCalendar(streak: number, now: Date, days = 35, seed = 1): ProofCell[] {
+export function buildProofCalendar(
+  streak: number,
+  now: Date,
+  days = 35,
+  seed = 1,
+): ProofCell[] {
   const rng = mulberry32(seed);
   return Array.from({ length: days }, (_, i) => {
     const date = new Date(now);
@@ -42,7 +47,12 @@ export interface Proof {
 }
 
 /** The most recent `count` proofs (item + day + how long it took). */
-export function recentProofs(items: ChallengeItem[], now: Date, count = 6, seed = 2): Proof[] {
+export function recentProofs(
+  items: ChallengeItem[],
+  now: Date,
+  count = 6,
+  seed = 2,
+): Proof[] {
   const rng = mulberry32(seed);
   return items.slice(0, count).map((item, i) => {
     const date = new Date(now);
@@ -53,8 +63,8 @@ export function recentProofs(items: ChallengeItem[], now: Date, count = 6, seed 
 
 /** Headline stat tiles. Demo figures until real wake history is persisted. */
 export const STAT_TILES: { label: string; value: string; suffix: string }[] = [
-  { label: 'Best streak', value: '24', suffix: 'days' },
-  { label: 'Avg. proof time', value: '12', suffix: 'seconds' },
-  { label: 'Items snapped', value: '186', suffix: 'total' },
-  { label: 'Snoozes used', value: '0', suffix: 'obviously' },
+  { label: "Best streak", value: "24", suffix: "days" },
+  { label: "Avg. proof time", value: "12", suffix: "seconds" },
+  { label: "Items snapped", value: "186", suffix: "total" },
+  { label: "Snoozes used", value: "0", suffix: "obviously" },
 ];

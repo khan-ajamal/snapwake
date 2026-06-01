@@ -1,7 +1,7 @@
-import { randomItem, SW_ITEMS } from './items';
+import { randomItem, SW_ITEMS } from "./items";
 
-describe('SW_ITEMS', () => {
-  it('catalogs household challenge items with icon, name and hint', () => {
+describe("SW_ITEMS", () => {
+  it("catalogs household challenge items with icon, name and hint", () => {
     expect(SW_ITEMS.length).toBeGreaterThanOrEqual(12);
     for (const item of SW_ITEMS) {
       expect(item.icon).toBeTruthy();
@@ -11,8 +11,8 @@ describe('SW_ITEMS', () => {
   });
 });
 
-describe('randomItem', () => {
-  it('never returns the excluded item', () => {
+describe("randomItem", () => {
+  it("never returns the excluded item", () => {
     const excluded = SW_ITEMS[0];
     for (let r = 0; r < 1; r += 0.05) {
       const picked = randomItem(excluded.name, () => r);
@@ -20,7 +20,7 @@ describe('randomItem', () => {
     }
   });
 
-  it('uses the injected rng to pick from the pool', () => {
+  it("uses the injected rng to pick from the pool", () => {
     // rng 0 → first item of the (unfiltered) pool
     expect(randomItem(undefined, () => 0)).toBe(SW_ITEMS[0]);
   });

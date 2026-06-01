@@ -6,11 +6,11 @@
 // text natively without re-rendering these components. Callers pick a colour by
 // semantic `tone` (e.g. `tone="accent"`); pass `color` only for a raw override.
 
-import type { ReactNode } from 'react';
-import { Text, type StyleProp, type TextStyle } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles';
-import { toneColor, type Tone } from '../theme/tones';
-import { fontFamily, tracking } from '../theme/typography';
+import type { ReactNode } from "react";
+import { Text, type StyleProp, type TextStyle } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
+import { toneColor, type Tone } from "../theme/tones";
+import { fontFamily, tracking } from "../theme/typography";
 
 interface TextProps {
   children: ReactNode;
@@ -23,7 +23,7 @@ interface TextProps {
   selectable?: boolean;
 }
 
-type UIWeight = 'regular' | 'medium' | 'semibold' | 'bold';
+type UIWeight = "regular" | "medium" | "semibold" | "bold";
 const UI_FAMILY: Record<UIWeight, string> = {
   regular: fontFamily.ui,
   medium: fontFamily.uiMedium,
@@ -31,10 +31,15 @@ const UI_FAMILY: Record<UIWeight, string> = {
   bold: fontFamily.uiBold,
 };
 
-const TABULAR = ['tabular-nums'] as TextStyle['fontVariant'];
+const TABULAR = ["tabular-nums"] as TextStyle["fontVariant"];
 
 const styles = StyleSheet.create((theme) => ({
-  display: (size: number, tone: Tone, override: string | undefined, heavy: boolean) => ({
+  display: (
+    size: number,
+    tone: Tone,
+    override: string | undefined,
+    heavy: boolean,
+  ) => ({
     fontFamily: heavy ? fontFamily.displayHeavy : fontFamily.display,
     fontSize: size,
     letterSpacing: tracking.display * size,
@@ -51,15 +56,25 @@ const styles = StyleSheet.create((theme) => ({
     fontFamily: fontFamily.mono,
     fontSize: size,
     letterSpacing: tracking.eyebrow * size,
-    textTransform: 'uppercase' as const,
+    textTransform: "uppercase" as const,
     color: toneColor(theme, tone, override),
   }),
-  mono: (size: number, tone: Tone, override: string | undefined, bold: boolean) => ({
+  mono: (
+    size: number,
+    tone: Tone,
+    override: string | undefined,
+    bold: boolean,
+  ) => ({
     fontFamily: bold ? fontFamily.monoBold : fontFamily.mono,
     fontSize: size,
     color: toneColor(theme, tone, override),
   }),
-  ui: (size: number, family: string, tone: Tone, override: string | undefined) => ({
+  ui: (
+    size: number,
+    family: string,
+    tone: Tone,
+    override: string | undefined,
+  ) => ({
     fontFamily: family,
     fontSize: size,
     color: toneColor(theme, tone, override),
@@ -67,7 +82,15 @@ const styles = StyleSheet.create((theme) => ({
 }));
 
 /** Bricolage Grotesque headline. `heavy` uses the 800 face (the AWAKE stamp). */
-export function Display({ children, size = 38, tone = 'text', color, style, heavy = false, ...rest }: TextProps & { heavy?: boolean }) {
+export function Display({
+  children,
+  size = 38,
+  tone = "text",
+  color,
+  style,
+  heavy = false,
+  ...rest
+}: TextProps & { heavy?: boolean }) {
   return (
     <Text {...rest} style={[styles.display(size, tone, color, heavy), style]}>
       {children}
@@ -76,7 +99,14 @@ export function Display({ children, size = 38, tone = 'text', color, style, heav
 }
 
 /** The big tabular clock readout (Bricolage SemiBold). */
-export function ClockNum({ children, size = 58, tone = 'text', color, style, ...rest }: TextProps) {
+export function ClockNum({
+  children,
+  size = 58,
+  tone = "text",
+  color,
+  style,
+  ...rest
+}: TextProps) {
   return (
     <Text {...rest} style={[styles.clock(size, tone, color), style]}>
       {children}
@@ -85,7 +115,14 @@ export function ClockNum({ children, size = 58, tone = 'text', color, style, ...
 }
 
 /** Uppercase mono label (Space Mono), defaults to the faint colour. */
-export function Eyebrow({ children, size = 11, tone = 'faint', color, style, ...rest }: TextProps) {
+export function Eyebrow({
+  children,
+  size = 11,
+  tone = "faint",
+  color,
+  style,
+  ...rest
+}: TextProps) {
   return (
     <Text {...rest} style={[styles.eyebrow(size, tone, color), style]}>
       {children}
@@ -94,7 +131,15 @@ export function Eyebrow({ children, size = 11, tone = 'faint', color, style, ...
 }
 
 /** Space Mono readout, defaults to the dim colour. `bold` uses the 700 face. */
-export function Mono({ children, size = 13, tone = 'dim', color, style, bold = false, ...rest }: TextProps & { bold?: boolean }) {
+export function Mono({
+  children,
+  size = 13,
+  tone = "dim",
+  color,
+  style,
+  bold = false,
+  ...rest
+}: TextProps & { bold?: boolean }) {
   return (
     <Text {...rest} style={[styles.mono(size, tone, color, bold), style]}>
       {children}
@@ -103,9 +148,20 @@ export function Mono({ children, size = 13, tone = 'dim', color, style, bold = f
 }
 
 /** Base UI text (Hanken Grotesk). */
-export function AppText({ children, size = 16, tone = 'text', color, style, weight = 'regular', ...rest }: TextProps & { weight?: UIWeight }) {
+export function AppText({
+  children,
+  size = 16,
+  tone = "text",
+  color,
+  style,
+  weight = "regular",
+  ...rest
+}: TextProps & { weight?: UIWeight }) {
   return (
-    <Text {...rest} style={[styles.ui(size, UI_FAMILY[weight], tone, color), style]}>
+    <Text
+      {...rest}
+      style={[styles.ui(size, UI_FAMILY[weight], tone, color), style]}
+    >
       {children}
     </Text>
   );

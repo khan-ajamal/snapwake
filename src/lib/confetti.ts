@@ -1,4 +1,4 @@
-import { mulberry32 } from './rng';
+import { mulberry32 } from "./rng";
 
 export interface ConfettiBit {
   key: number;

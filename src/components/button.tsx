@@ -3,12 +3,12 @@
 // The gradient colours come through withUnistyles (theme → props) and the
 // shadow/surface through StyleSheet.create — no useUnistyles.
 
-import type { ReactNode } from 'react';
-import { View, type StyleProp, type ViewStyle } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet, withUnistyles } from 'react-native-unistyles';
-import { Pressable } from './pressable';
-import { AppText } from './text';
+import type { ReactNode } from "react";
+import { View, type StyleProp, type ViewStyle } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { StyleSheet, withUnistyles } from "react-native-unistyles";
+import { Pressable } from "./pressable";
+import { AppText } from "./text";
 
 const UniGradient = withUnistyles(LinearGradient, (theme) => ({
   colors: [theme.accentBright, theme.accentDeep] as [string, string],
@@ -30,31 +30,58 @@ const styles = StyleSheet.create((theme) => ({
 export interface ButtonProps {
   label: string;
   onPress?: () => void;
-  variant?: 'coral' | 'glass';
+  variant?: "coral" | "glass";
   icon?: ReactNode;
-  iconPosition?: 'leading' | 'trailing';
+  iconPosition?: "leading" | "trailing";
   height?: number;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
-export function Button({ label, onPress, variant = 'coral', icon, iconPosition = 'leading', height = 56, disabled, style }: ButtonProps) {
-  const isCoral = variant === 'coral';
+export function Button({
+  label,
+  onPress,
+  variant = "coral",
+  icon,
+  iconPosition = "leading",
+  height = 56,
+  disabled,
+  style,
+}: ButtonProps) {
+  const isCoral = variant === "coral";
 
   const inner = (
-    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, height, paddingHorizontal: 20 }}>
-      {iconPosition === 'leading' ? icon : null}
-      <AppText weight="semibold" size={17} tone={isCoral ? 'onAccent' : 'text'}>
+    <View
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 9,
+        height,
+        paddingHorizontal: 20,
+      }}
+    >
+      {iconPosition === "leading" ? icon : null}
+      <AppText weight="semibold" size={17} tone={isCoral ? "onAccent" : "text"}>
         {label}
       </AppText>
-      {iconPosition === 'trailing' ? icon : null}
+      {iconPosition === "trailing" ? icon : null}
     </View>
   );
 
   return (
-    <Pressable onPress={onPress} disabled={disabled} scale={0.955} style={style}>
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      scale={0.955}
+      style={style}
+    >
       {isCoral ? (
-        <UniGradient start={{ x: 0.4, y: 0 }} end={{ x: 0.6, y: 1 }} style={styles.coral}>
+        <UniGradient
+          start={{ x: 0.4, y: 0 }}
+          end={{ x: 0.6, y: 1 }}
+          style={styles.coral}
+        >
           {inner}
         </UniGradient>
       ) : (

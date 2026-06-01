@@ -7,13 +7,13 @@
 // screen on a sky/accent change — only the wrapped mesh + active celestial
 // layer update.
 
-import { MeshGradientView } from 'expo-mesh-gradient';
-import type { PropsWithChildren } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { withUnistyles } from 'react-native-unistyles';
-import { celestial } from '../theme/celestial';
-import { colors, type AccentName, type SkyName } from '../theme/colors';
-import { RadialGlow } from './radial-glow';
+import { MeshGradientView } from "expo-mesh-gradient";
+import type { PropsWithChildren } from "react";
+import { StyleSheet, View } from "react-native";
+import { withUnistyles } from "react-native-unistyles";
+import { celestial } from "../theme/celestial";
+import { colors, type AccentName, type SkyName } from "../theme/colors";
+import { RadialGlow } from "./radial-glow";
 
 interface Mesh {
   columns: number;
@@ -23,7 +23,7 @@ interface Mesh {
 }
 
 function meshFor(sky: SkyName, accent: AccentName): Mesh {
-  if (sky === 'dawn') {
+  if (sky === "dawn") {
     const g = colors.accents[accent].sunrise.skyGradient;
     const points: number[][] = [];
     const cols: string[] = [];
@@ -34,22 +34,42 @@ function meshFor(sky: SkyName, accent: AccentName): Mesh {
     });
     return { columns: 2, rows: g.colors.length, points, colors: cols };
   }
-  if (sky === 'day') {
+  if (sky === "day") {
     const s = colors.skies.day;
     return {
       columns: 2,
       rows: 2,
-      points: [[0, 0], [1, 0], [0, 1], [1, 1]],
-      colors: [s.backgroundGradient.colors[0], s.glowA, s.backgroundGradient.colors[1], s.bg2],
+      points: [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+      ],
+      colors: [
+        s.backgroundGradient.colors[0],
+        s.glowA,
+        s.backgroundGradient.colors[1],
+        s.bg2,
+      ],
     };
   }
   const s = colors.skies.night;
   return {
     columns: 2,
     rows: 2,
-    points: [[0, 0], [1, 0], [0, 1], [1, 1]],
+    points: [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+    ],
     // top-left base, top-right cool glow, bottom-left cool glow, bottom base
-    colors: [s.backgroundGradient.colors[0], s.glowA, s.glowB, s.backgroundGradient.colors[1]],
+    colors: [
+      s.backgroundGradient.colors[0],
+      s.glowA,
+      s.glowB,
+      s.backgroundGradient.colors[1],
+    ],
   };
 }
 
@@ -96,21 +116,53 @@ const NIGHT_STARS = [
   { x: 83, y: 94, size: 1.8, opacity: 0.3 },
 ];
 
-const UniMesh = withUnistyles(MeshGradientView, (theme) => meshFor(theme.sky, theme.accentName));
+const UniMesh = withUnistyles(MeshGradientView, (theme) =>
+  meshFor(theme.sky, theme.accentName),
+);
 
 function NightCelestial({ active }: { active: boolean }) {
   if (!active) return null;
   return (
     <>
-      <RadialGlow size={300} stops={[{ offset: 0, color: celestial.night.glow.color, opacity: celestial.night.glow.opacity }]} style={[styles.glow, { top: -84, right: -30 }]} />
-      <RadialGlow size={60} stops={[{ offset: 0, color: celestial.night.moon[0] }, { offset: 0.68, color: celestial.night.moon[1] }]} style={[styles.moon, { top: 64, right: 80 }]} />
-      <View testID="night-moon" pointerEvents="none" style={[styles.moonHitbox, { top: 64, right: 80 }]} />
+      <RadialGlow
+        size={300}
+        stops={[
+          {
+            offset: 0,
+            color: celestial.night.glow.color,
+            opacity: celestial.night.glow.opacity,
+          },
+        ]}
+        style={[styles.glow, { top: -84, right: -30 }]}
+      />
+      <RadialGlow
+        size={60}
+        stops={[
+          { offset: 0, color: celestial.night.moon[0] },
+          { offset: 0.68, color: celestial.night.moon[1] },
+        ]}
+        style={[styles.moon, { top: 64, right: 80 }]}
+      />
+      <View
+        testID="night-moon"
+        pointerEvents="none"
+        style={[styles.moonHitbox, { top: 64, right: 80 }]}
+      />
       {NIGHT_STARS.map((star) => (
         <View
           key={`${star.x}-${star.y}`}
           testID="night-star"
           pointerEvents="none"
-          style={[styles.star, { left: `${star.x}%`, top: `${star.y}%`, width: star.size, height: star.size, opacity: star.opacity }]}
+          style={[
+            styles.star,
+            {
+              left: `${star.x}%`,
+              top: `${star.y}%`,
+              width: star.size,
+              height: star.size,
+              opacity: star.opacity,
+            },
+          ]}
         />
       ))}
     </>
@@ -121,21 +173,48 @@ function DayCelestial({ active }: { active: boolean }) {
   if (!active) return null;
   return (
     <>
-      <RadialGlow size={340} stops={[{ offset: 0, color: colors.skies.day.glowA, opacity: celestial.day.glowOpacity }]} style={[styles.glow, { top: -96, right: -40 }]} />
-      <RadialGlow size={52} stops={[{ offset: 0, color: celestial.day.sun[0] }, { offset: 0.72, color: celestial.day.sun[1] }]} style={[styles.sun, { top: 60, right: 78 }]} />
+      <RadialGlow
+        size={340}
+        stops={[
+          {
+            offset: 0,
+            color: colors.skies.day.glowA,
+            opacity: celestial.day.glowOpacity,
+          },
+        ]}
+        style={[styles.glow, { top: -96, right: -40 }]}
+      />
+      <RadialGlow
+        size={52}
+        stops={[
+          { offset: 0, color: celestial.day.sun[0] },
+          { offset: 0.72, color: celestial.day.sun[1] },
+        ]}
+        style={[styles.sun, { top: 60, right: 78 }]}
+      />
     </>
   );
 }
 
 function DawnCelestial({ active, color }: { active: boolean; color: string }) {
   if (!active) return null;
-  return <RadialGlow size={460} stops={[{ offset: 0, color }]} style={[styles.glow, { bottom: -160, alignSelf: 'center' }]} />;
+  return (
+    <RadialGlow
+      size={460}
+      stops={[{ offset: 0, color }]}
+      style={[styles.glow, { bottom: -160, alignSelf: "center" }]}
+    />
+  );
 }
 
-const NightLayer = withUnistyles(NightCelestial, (theme) => ({ active: theme.sky === 'night' }));
-const DayLayer = withUnistyles(DayCelestial, (theme) => ({ active: theme.sky === 'day' }));
+const NightLayer = withUnistyles(NightCelestial, (theme) => ({
+  active: theme.sky === "night",
+}));
+const DayLayer = withUnistyles(DayCelestial, (theme) => ({
+  active: theme.sky === "day",
+}));
 const DawnLayer = withUnistyles(DawnCelestial, (theme) => ({
-  active: theme.sky === 'dawn',
+  active: theme.sky === "dawn",
   color: colors.accents[theme.accentName].sunrise.horizonGlow,
 }));
 
@@ -152,11 +231,20 @@ export function SkyBackground({ children }: PropsWithChildren) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, overflow: 'hidden' },
-  glow: { position: 'absolute' },
-  moon: { position: 'absolute' },
-  moonHitbox: { position: 'absolute', width: 60, height: 60, borderRadius: 999 },
-  sun: { position: 'absolute' },
-  star: { position: 'absolute', borderRadius: 999, backgroundColor: celestial.night.star },
+  root: { flex: 1, overflow: "hidden" },
+  glow: { position: "absolute" },
+  moon: { position: "absolute" },
+  moonHitbox: {
+    position: "absolute",
+    width: 60,
+    height: 60,
+    borderRadius: 999,
+  },
+  sun: { position: "absolute" },
+  star: {
+    position: "absolute",
+    borderRadius: 999,
+    backgroundColor: celestial.night.star,
+  },
   content: { flex: 1 },
 });

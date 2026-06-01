@@ -1,7 +1,7 @@
 // motion.ts — easing curves & durations ported from the prototype's CSS tokens
 // (--ease-out / --ease-spring / --ease-in-out), for use with reanimated.
 
-import { Easing } from 'react-native-reanimated';
+import { Easing } from "react-native-reanimated";
 
 export const EASE = {
   out: Easing.bezier(0.16, 1, 0.3, 1),

@@ -1,6 +1,6 @@
-import { createStore } from './create-store';
+import { createStore } from "./create-store";
 
-it('gets, sets, updates, and notifies subscribers', () => {
+it("gets, sets, updates, and notifies subscribers", () => {
   const store = createStore({ n: 1 });
   const listener = jest.fn();
   const unsubscribe = store.subscribe(listener);

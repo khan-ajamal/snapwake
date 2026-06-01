@@ -1,8 +1,8 @@
 // streak.ts — the current wake-up streak. Seeded at 7 (matches the prototype);
 // the wake loop will incrementStreak() on a successful dismissal.
 
-import { useSyncExternalStore } from 'react';
-import { createStore } from './create-store';
+import { useSyncExternalStore } from "react";
+import { createStore } from "./create-store";
 
 const store = createStore<number>(7);
 

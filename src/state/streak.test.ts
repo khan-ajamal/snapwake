@@ -1,6 +1,6 @@
-import { getStreak, incrementStreak, resetStreak, setStreak } from './streak';
+import { getStreak, incrementStreak, resetStreak, setStreak } from "./streak";
 
-it('starts at the seed and increments / sets / resets', () => {
+it("starts at the seed and increments / sets / resets", () => {
   expect(getStreak()).toBe(7);
   incrementStreak();
   expect(getStreak()).toBe(8);
