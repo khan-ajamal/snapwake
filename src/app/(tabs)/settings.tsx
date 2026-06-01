@@ -1,4 +1,5 @@
 import { ScrollView, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native-unistyles';
 import { Card } from '@/components/card';
@@ -28,6 +29,7 @@ const styles = StyleSheet.create((theme) => ({
 }));
 
 export default function SettingsScreen() {
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { timeOfDay, accent } = useThemeState();
   const settings = useSettings();
@@ -142,6 +144,12 @@ export default function SettingsScreen() {
             <Switch value={settings.reduceMotion} onValueChange={(v) => setSetting('reduceMotion', v)} />
           </SettingsRow>
           <SettingsRow icon="lock.shield.fill" label="Photos stay on device" detail="always" last />
+        </SettingsGroup>
+
+        <SettingsGroup title="About">
+          <Pressable onPress={() => router.push('/onboarding')}>
+            <SettingsRow icon="sparkles" label="Replay intro" detail="" last />
+          </Pressable>
         </SettingsGroup>
 
         <Mono size={12} tone="faint" style={{ textAlign: 'center', marginTop: 4 }}>
