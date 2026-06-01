@@ -13,6 +13,7 @@ import Animated, {
   useSharedValue,
   withDelay,
   withRepeat,
+  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 import { StyleSheet, withUnistyles } from 'react-native-unistyles';
@@ -75,6 +76,39 @@ function ConfettiPiece({ bit }: { bit: ConfettiBit }) {
   );
 }
 
+function AwakeStamp() {
+  const slam = useSharedValue(0);
+
+  useEffect(() => {
+    slam.value = withDelay(
+      150,
+      withSequence(
+        withTiming(1.08, { duration: 240, easing: EASE.out }),
+        withTiming(0.96, { duration: 90, easing: EASE.inOut }),
+        withTiming(1, { duration: 130, easing: EASE.spring }),
+      ),
+    );
+  }, [slam]);
+
+  const stampStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(slam.value, [0, 0.25, 1], [0, 1, 1]),
+    transform: [
+      { translateY: interpolate(slam.value, [0, 0.96, 1, 1.08], [-28, 2, 0, 4]) },
+      { scale: interpolate(slam.value, [0, 0.96, 1, 1.08], [1.7, 0.98, 1, 0.94]) },
+      { rotate: `${interpolate(slam.value, [0, 0.96, 1, 1.08], [-22, -8, -7, -5])}deg` },
+    ],
+  }));
+
+  return (
+    <Animated.View style={[styles.stamp, stampStyle]}>
+      <Display size={72} heavy style={styles.stampText}>
+        AWAKE
+      </Display>
+      <View style={styles.stampBorder} pointerEvents="none" />
+    </Animated.View>
+  );
+}
+
 export interface SuccessScreenProps {
   item: ChallengeItem;
   streak: number;
@@ -130,14 +164,9 @@ export function SuccessScreen({ item, streak, proofSecs, roast, onDone }: Succes
         <Eyebrow>Alarm dismissed</Eyebrow>
       </Animated.View>
 
-      <Animated.View entering={FadeInDown.delay(150).springify()} style={{ zIndex: 7, marginTop: 12 }}>
-        <View style={styles.stamp}>
-          <Display size={72} heavy style={{ lineHeight: 76, letterSpacing: 0 }}>
-            AWAKE
-          </Display>
-          <View style={styles.stampBorder} pointerEvents="none" />
-        </View>
-      </Animated.View>
+      <View style={{ zIndex: 7, marginTop: 12 }}>
+        <AwakeStamp />
+      </View>
 
       <Animated.View entering={FadeInDown.delay(500).duration(600)} style={{ zIndex: 7, marginTop: 22 }}>
         <Display size={24} style={{ textAlign: 'center', maxWidth: 290, lineHeight: 28 }}>
@@ -196,12 +225,15 @@ const styles = StyleSheet.create((theme) => ({
   aperture: { position: 'absolute', right: -150, bottom: -110, opacity: 0.14 },
   stamp: {
     paddingHorizontal: 18,
-    transform: [{ rotate: '-7deg' }],
+  },
+  stampText: {
+    lineHeight: 66,
+    letterSpacing: 0,
   },
   stampBorder: {
     position: 'absolute',
-    top: -7,
-    bottom: -6,
+    top: -4,
+    bottom: -4,
     left: -11,
     right: -11,
     borderWidth: 3,
