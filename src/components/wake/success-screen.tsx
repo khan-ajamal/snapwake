@@ -147,7 +147,7 @@ export function SuccessScreen({ item, streak, proofSecs, roast, onDone }: Succes
         <View style={styles.chipIcon}>
           <SymbolIcon name="checkmark.seal.fill" size={18} tone="text" />
         </View>
-        <Mono size={12}>verified - {cleanName}</Mono>
+        <Mono size={12}>verified {'\u00b7'} {cleanName}</Mono>
         <SymbolIcon name="checkmark" size={16} color={colors.brand.mint} />
       </Animated.View>
 

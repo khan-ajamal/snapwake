@@ -22,6 +22,7 @@ export default function WakeScreen() {
   const alarm = nextAlarm(alarms, now) ?? alarms[0];
   const [item] = useState(() => randomItem());
   const [proofSecs] = useState(() => 9 + Math.floor(Math.random() * 8));
+  const [successStreak, setSuccessStreak] = useState<number | null>(null);
   const [stage, setStage] = useState<Stage>('ring');
 
   // The whole wake-up loop lives in the soft dawn sky.
@@ -37,11 +38,16 @@ export default function WakeScreen() {
     router.back();
   };
 
+  const handleSnap = () => {
+    setSuccessStreak(streak + 1);
+    setStage('success');
+  };
+
   return (
     <SkyBackground>
-      {stage === 'ring' && alarm ? <RingScreen alarm={alarm} roast={roast} onSnap={() => setStage('success')} /> : null}
+      {stage === 'ring' && alarm ? <RingScreen alarm={alarm} roast={roast} onSnap={handleSnap} /> : null}
       {stage === 'success' ? (
-        <SuccessScreen item={item} streak={streak + 1} proofSecs={proofSecs} roast={roast} onDone={handleDone} />
+        <SuccessScreen item={item} streak={successStreak ?? streak + 1} proofSecs={proofSecs} roast={roast} onDone={handleDone} />
       ) : null}
     </SkyBackground>
   );
