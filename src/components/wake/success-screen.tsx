@@ -130,8 +130,8 @@ export function SuccessScreen({ item, streak, proofSecs, roast, onDone }: Succes
         <Eyebrow>Alarm dismissed</Eyebrow>
       </Animated.View>
 
-      <Animated.View entering={FadeInDown.delay(150).springify()} style={{ zIndex: 7, marginTop: 14 }}>
-        <Display size={76} heavy style={{ lineHeight: 70, letterSpacing: 0 }}>
+      <Animated.View entering={FadeInDown.delay(150).springify()} style={[styles.stamp, { zIndex: 7 }]}>
+        <Display size={72} heavy style={{ lineHeight: 76, letterSpacing: 0 }}>
           AWAKE
         </Display>
         <View style={styles.stampBorder} pointerEvents="none" />
@@ -181,6 +181,7 @@ export function SuccessScreen({ item, streak, proofSecs, roast, onDone }: Succes
           variant="coral"
           height={60}
           onPress={onDone}
+          iconPosition="trailing"
           icon={<SymbolIcon name="arrow.right" size={20} tone="onAccent" />}
         />
       </Animated.View>
@@ -191,15 +192,20 @@ export function SuccessScreen({ item, streak, proofSecs, roast, onDone }: Succes
 const styles = StyleSheet.create((theme) => ({
   daybreak: { position: 'absolute', bottom: -120, alignSelf: 'center' },
   aperture: { position: 'absolute', right: -150, bottom: -110, opacity: 0.14 },
+  stamp: {
+    marginTop: 12,
+    paddingHorizontal: 18,
+    transform: [{ rotate: '-7deg' }],
+  },
   stampBorder: {
     position: 'absolute',
-    top: -8,
-    bottom: -8,
-    left: -16,
-    right: -16,
+    top: -7,
+    bottom: -6,
+    left: -11,
+    right: -11,
     borderWidth: 3,
     borderColor: theme.accent,
-    borderRadius: 14,
+    borderRadius: 16,
     borderCurve: 'continuous',
     opacity: 0.85,
   },

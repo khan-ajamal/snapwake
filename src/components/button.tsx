@@ -32,20 +32,22 @@ export interface ButtonProps {
   onPress?: () => void;
   variant?: 'coral' | 'glass';
   icon?: ReactNode;
+  iconPosition?: 'leading' | 'trailing';
   height?: number;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
-export function Button({ label, onPress, variant = 'coral', icon, height = 56, disabled, style }: ButtonProps) {
+export function Button({ label, onPress, variant = 'coral', icon, iconPosition = 'leading', height = 56, disabled, style }: ButtonProps) {
   const isCoral = variant === 'coral';
 
   const inner = (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, height, paddingHorizontal: 20 }}>
-      {icon}
+      {iconPosition === 'leading' ? icon : null}
       <AppText weight="semibold" size={17} tone={isCoral ? 'onAccent' : 'text'}>
         {label}
       </AppText>
+      {iconPosition === 'trailing' ? icon : null}
     </View>
   );
 
