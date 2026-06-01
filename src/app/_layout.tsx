@@ -1,8 +1,14 @@
-import { useEffect } from "react";
+import { setThemeState } from "@/theme/theme-store";
 import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { setThemeState } from "@/theme/theme-store";
+
+SplashScreen.setOptions({
+  duration: 500,
+  fade: true,
+});
 
 export default function RootLayout() {
   // Push the ambient (clock-resolved) theme into Unistyles on launch.
