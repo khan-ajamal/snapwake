@@ -70,9 +70,9 @@ export function RingScreen({ alarm, roast, onSnap }: RingScreenProps) {
     setSnoozeMsg(pick(SW_COPY.snooze[roast], n - 1));
   };
 
-  const bell = useDerivedValue(() => withRepeat(withTiming(1, { duration: 1200, easing: EASE.inOut }), -1, false));
+  const bell = useDerivedValue(() => withRepeat(withTiming(1, { duration: 720, easing: EASE.inOut }), -1, true));
   const bellStyle = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${interpolate(bell.value, [0, 0.25, 0.75, 1], [0, 10, -10, 0])}deg` }],
+    transform: [{ rotate: `${interpolate(bell.value, [0, 1], [-10, 10])}deg` }],
   }));
 
   const drift = useDerivedValue(() => withRepeat(withTiming(1, { duration: 5000, easing: EASE.inOut }), -1, true));
@@ -116,11 +116,13 @@ export function RingScreen({ alarm, roast, onSnap }: RingScreenProps) {
           {alarm.meridiem} - {formatRingDate(now)}
         </Mono>
 
-        <Animated.View key={roastIdx} entering={FadeInDown.duration(600)} style={{ marginTop: 26 }}>
-          <Display size={25} style={{ textAlign: 'center', maxWidth: 300, lineHeight: 29 }}>
-            {roastLine}
-          </Display>
-        </Animated.View>
+        <View style={styles.roastSlot}>
+          <Animated.View key={roastIdx} entering={FadeInDown.duration(600)}>
+            <Display size={25} numberOfLines={2} style={{ textAlign: 'center', maxWidth: 310, lineHeight: 29 }}>
+              {roastLine}
+            </Display>
+          </Animated.View>
+        </View>
       </View>
 
       <View style={{ alignSelf: 'stretch', alignItems: 'center', gap: 6 }}>
@@ -167,6 +169,12 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: 140,
     borderWidth: 1.5,
     borderColor: 'rgba(255,255,255,0.16)',
+  },
+  roastSlot: {
+    height: 66,
+    marginTop: 26,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   snooze: {
     paddingVertical: 11,
