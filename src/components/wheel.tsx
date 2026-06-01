@@ -4,7 +4,6 @@
 
 import { WHEEL_ITEM, wheelIndex } from "@/lib/set-alarm";
 import { fontFamily } from "@/theme/typography";
-import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useRef } from "react";
 import {
   ScrollView,
@@ -14,15 +13,7 @@ import {
   type NativeSyntheticEvent,
   type TextStyle,
 } from "react-native";
-import { StyleSheet, withUnistyles } from "react-native-unistyles";
-
-// Edge fade: the top/bottom rows dissolve into the card surface.
-const FadeTop = withUnistyles(LinearGradient, (theme) => ({
-  colors: [theme.surface, "transparent"] as [string, string],
-}));
-const FadeBottom = withUnistyles(LinearGradient, (theme) => ({
-  colors: ["transparent", theme.surface] as [string, string],
-}));
+import { StyleSheet } from "react-native-unistyles";
 
 const styles = StyleSheet.create((theme) => ({
   digit: (active: boolean) => ({
