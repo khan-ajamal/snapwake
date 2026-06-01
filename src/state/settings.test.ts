@@ -15,6 +15,8 @@ it('updates a single setting', () => {
   expect(getSettings().roast).toBe('savage');
   setSetting('vibrate', false);
   expect(getSettings().vibrate).toBe(false);
+  setSetting('roast', 'cheeky');
+  setSetting('vibrate', true);
 });
 
 it('labels the three roast levels for the segmented control', () => {

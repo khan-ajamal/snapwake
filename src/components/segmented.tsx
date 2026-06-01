@@ -5,6 +5,7 @@
 
 import { Host, Picker, Text } from '@expo/ui/swift-ui';
 import { environment, pickerStyle, tag, tint } from '@expo/ui/swift-ui/modifiers';
+import type { StyleProp, ViewStyle } from 'react-native';
 import { withUnistyles } from 'react-native-unistyles';
 
 export interface SegmentedOption<T extends string> {
@@ -16,6 +17,7 @@ export interface SegmentedProps<T extends string> {
   options: SegmentedOption<T>[];
   value: T;
   onChange: (value: T) => void;
+  style?: StyleProp<ViewStyle>;
 }
 
 const UniPicker = withUnistyles(Picker, (theme) => ({
@@ -26,9 +28,9 @@ const UniPicker = withUnistyles(Picker, (theme) => ({
   ],
 }));
 
-export function Segmented<T extends string>({ options, value, onChange }: SegmentedProps<T>) {
+export function Segmented<T extends string>({ options, value, onChange, style }: SegmentedProps<T>) {
   return (
-    <Host matchContents style={{ alignSelf: 'stretch' }}>
+    <Host matchContents={{ vertical: true }} style={[{ alignSelf: 'stretch' }, style]}>
       <UniPicker selection={value} onSelectionChange={(selection) => onChange(selection as T)}>
         {options.map((o) => (
           <Text key={o.value} modifiers={[tag(o.value)]}>
